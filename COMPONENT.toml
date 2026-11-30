@@ -1,0 +1,9 @@
+[component]
+name = "udevd"
+description = "Device event daemon and rule engine"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "system"
+provides = ["device-events", "udev-rules"]
+depends = []
+entrypoint = "sigmaos-udevd"
