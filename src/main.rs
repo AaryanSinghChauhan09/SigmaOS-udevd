@@ -1,5 +1,5 @@
+use sigmaos_udevd::{EventAction, RuleMatch, UdevRule, UdevdManager};
 use std::collections::HashMap;
-use sigmaos_udevd::{EventAction, RuleMatch, UdevdManager, UdevRule};
 
 use std::path::PathBuf;
 use std::process;
@@ -46,8 +46,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "devices" => {
             let sub = args.get(2).map(|s| s.as_str());
             for d in mgr.list_devices(sub) {
-                println!("{} [{}] name={:?} driver={:?} mode={:?} symlinks={}",
-                    d.devpath, d.subsystem, d.devname, d.driver, d.mode, d.symlinks.len());
+                println!(
+                    "{} [{}] name={:?} driver={:?} mode={:?} symlinks={}",
+                    d.devpath,
+                    d.subsystem,
+                    d.devname,
+                    d.driver,
+                    d.mode,
+                    d.symlinks.len()
+                );
             }
         }
         "get" => {
@@ -67,7 +74,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "add-device" => {
             if args.len() < 4 {
-                eprintln!("Usage: {} add-device <devpath> <subsystem> [devname] [driver]", args[0]);
+                eprintln!(
+                    "Usage: {} add-device <devpath> <subsystem> [devname] [driver]",
+                    args[0]
+                );
                 process::exit(1);
             }
             let dev = sigmaos_udevd::DeviceInfo {
@@ -116,13 +126,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "rules" => {
             for r in mgr.list_rules() {
-                println!("{} [{}] pri={} enabled={} name={}",
-                    r.id, r.name, r.priority, r.enabled, r.name);
+                println!(
+                    "{} [{}] pri={} enabled={} name={}",
+                    r.id, r.name, r.priority, r.enabled, r.name
+                );
             }
         }
         "add-rule" => {
             if args.len() < 4 {
-                eprintln!("Usage: {} add-rule <id> <name> [subsystem] [key=val]", args[0]);
+                eprintln!(
+                    "Usage: {} add-rule <id> <name> [subsystem] [key=val]",
+                    args[0]
+                );
                 process::exit(1);
             }
             let matcher = RuleMatch {
@@ -151,8 +166,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 process::exit(1);
             }
         }
-        "start" => { mgr.start(); mgr.save()?; println!("Daemon started"); }
-        "stop" => { mgr.stop(); mgr.save()?; println!("Daemon stopped"); }
+        "start" => {
+            mgr.start();
+            mgr.save()?;
+            println!("Daemon started");
+        }
+        "stop" => {
+            mgr.stop();
+            mgr.save()?;
+            println!("Daemon stopped");
+        }
         "path" => println!("{}", state_path().display()),
         _ => {
             eprintln!("Unknown command: {}", args[1]);

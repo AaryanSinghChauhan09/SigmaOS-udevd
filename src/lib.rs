@@ -248,7 +248,13 @@ impl UdevdManager {
             }
         }
 
-        Ok(Self { devices, rules, events, running, state_path })
+        Ok(Self {
+            devices,
+            rules,
+            events,
+            running,
+            state_path,
+        })
     }
 
     /// Persists state to disk.
@@ -442,8 +448,12 @@ mod tests {
         let rule = UdevRule::new(
             "disk-perms".to_string(),
             "Disk permissions".to_string(),
-            RuleMatch { subsystem: Some("block".to_string()), ..Default::default() },
-        ).unwrap();
+            RuleMatch {
+                subsystem: Some("block".to_string()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
         assert_eq!(rule.id, "disk-perms");
         assert!(rule.enabled);
         assert_eq!(rule.priority, 50);
@@ -454,8 +464,12 @@ mod tests {
         let rule = UdevRule::new(
             "r1".to_string(),
             "block rule".to_string(),
-            RuleMatch { subsystem: Some("block".to_string()), ..Default::default() },
-        ).unwrap();
+            RuleMatch {
+                subsystem: Some("block".to_string()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
         let dev = device("/dev/sda1", "block");
         assert!(rule.matches(&dev, &EventAction::Add));
 
@@ -472,7 +486,8 @@ mod tests {
                 attr: Some(("vendor".to_string(), "sigma".to_string())),
                 ..Default::default()
             },
-        ).unwrap();
+        )
+        .unwrap();
         let dev = device("/dev/sda1", "block");
         assert!(rule.matches(&dev, &EventAction::Add));
 
@@ -486,8 +501,12 @@ mod tests {
         let rule = UdevRule::new(
             "r3".to_string(),
             "add-only".to_string(),
-            RuleMatch { action: Some(EventAction::Add), ..Default::default() },
-        ).unwrap();
+            RuleMatch {
+                action: Some(EventAction::Add),
+                ..Default::default()
+            },
+        )
+        .unwrap();
         let dev = device("/dev/sda1", "block");
         assert!(rule.matches(&dev, &EventAction::Add));
         assert!(!rule.matches(&dev, &EventAction::Remove));
@@ -516,8 +535,12 @@ mod tests {
         let mut rule = UdevRule::new(
             "disk-rule".to_string(),
             "disk rule".to_string(),
-            RuleMatch { subsystem: Some("block".to_string()), ..Default::default() },
-        ).unwrap();
+            RuleMatch {
+                subsystem: Some("block".to_string()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
         rule.mode = Some("0660".to_string());
         rule.owner = Some("disk".to_string());
         rule.symlinks = vec!["disk/by-id/sda".to_string()];
@@ -562,9 +585,11 @@ mod tests {
         let path = temp_dir.path().join("udevd.json");
         let mut mgr = UdevdManager::new(path).unwrap();
 
-        let mut r1 = UdevRule::new("r1".to_string(), "low".to_string(), RuleMatch::default()).unwrap();
+        let mut r1 =
+            UdevRule::new("r1".to_string(), "low".to_string(), RuleMatch::default()).unwrap();
         r1.priority = 100;
-        let mut r2 = UdevRule::new("r2".to_string(), "high".to_string(), RuleMatch::default()).unwrap();
+        let mut r2 =
+            UdevRule::new("r2".to_string(), "high".to_string(), RuleMatch::default()).unwrap();
         r2.priority = 10;
         mgr.add_rule(r1).unwrap();
         mgr.add_rule(r2).unwrap();
@@ -576,7 +601,8 @@ mod tests {
 
     #[test]
     fn test_disabled_rule_no_match() {
-        let mut rule = UdevRule::new("r".to_string(), "x".to_string(), RuleMatch::default()).unwrap();
+        let mut rule =
+            UdevRule::new("r".to_string(), "x".to_string(), RuleMatch::default()).unwrap();
         rule.enabled = false;
         let dev = device("/dev/sda1", "block");
         assert!(!rule.matches(&dev, &EventAction::Add));
