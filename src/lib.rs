@@ -308,7 +308,7 @@ impl UdevdManager {
     pub fn list_devices(&self, subsystem: Option<&str>) -> Vec<&DeviceInfo> {
         self.devices
             .values()
-            .filter(|d| subsystem.map_or(true, |s| d.subsystem == s))
+            .filter(|d| subsystem.is_none_or(|s| d.subsystem == s))
             .collect()
     }
 
