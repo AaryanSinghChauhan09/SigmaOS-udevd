@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
+//! sigmaos-udevd — SigmaOS device event daemon CLI.
+
 use sigmaos_udevd::{EventAction, RuleMatch, UdevRule, UdevdManager};
 use std::collections::HashMap;
 
@@ -24,6 +28,11 @@ fn parse_action(s: &str) -> Option<EventAction> {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() >= 2 && (args[1] == "--help" || args[1] == "-h") {
+        println!("Usage: {} <command> [args]", args[0]);
+        println!("Commands: devices, get, add-device, remove-device, event, rules, add-rule, remove-rule, start, stop, path");
+        return Ok(());
+    }
     if args.len() < 2 {
         eprintln!("Usage: {} <command> [args]", args[0]);
         eprintln!("Commands:");
@@ -116,7 +125,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 eprintln!("Usage: {} event <devpath> <action>", args[0]);
                 process::exit(1);
             }
-            let action = parse_action(&args[3]).unwrap_or(EventAction::Change);
+            let Some(action) = parse_action(&args[3]) else {
+                eprintln!(
+                    "Unknown event action: {} (expected add|remove|change|unbind|bind|coldplug)",
+                    args[3]
+                );
+                process::exit(1);
+            };
             let applied = mgr.process_event(&args[2], action)?;
             mgr.save()?;
             println!("Matched rules: {}", applied.matched_rules.len());
@@ -127,8 +142,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "rules" => {
             for r in mgr.list_rules() {
                 println!(
-                    "{} [{}] pri={} enabled={} name={}",
-                    r.id, r.name, r.priority, r.enabled, r.name
+                    "{} [{}] pri={} enabled={}",
+                    r.id, r.name, r.priority, r.enabled
                 );
             }
         }
