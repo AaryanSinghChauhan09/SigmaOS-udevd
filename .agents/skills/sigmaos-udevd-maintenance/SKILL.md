@@ -1,6 +1,6 @@
 ---
 name: sigmaos-udevd-maintenance
-description: Maintain SigmaOS-udevd (system): Device event daemon and rule engine
+description: "Maintain SigmaOS-udevd (system): Device event daemon and rule engine"
 ---
 
 # SigmaOS-udevd Maintenance & Parity Skill
