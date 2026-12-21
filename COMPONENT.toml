@@ -7,3 +7,6 @@ category = "system"
 provides = ["device-events", "udev-rules"]
 depends = []
 entrypoint = "sigmaos-udevd"
+
+[maturity]
+status = "implemented"
