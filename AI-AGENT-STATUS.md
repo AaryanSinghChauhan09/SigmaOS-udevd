@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-udevd
 - **Description:** Device event daemon and rule engine
-- **Implementation:** Rust crate — 2 source file(s), ~823 LOC
+- **Implementation:** Rust — 3 source file(s), ~914 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: fix broken See-Also links to nonexistent repos (2026-12-21)
