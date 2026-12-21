@@ -30,4 +30,4 @@ sigmaos-udevd path
 ## See Also
 
 - [SigmaOS-system-monitor](https://github.com/AaryanSinghChauhan09/SigmaOS-system-monitor)
-- [SigmaOS-hardware-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-hardware-manager)
+- [SigmaOS-hardware-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-hardware)
