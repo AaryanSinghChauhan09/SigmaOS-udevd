@@ -6,7 +6,7 @@ Device event daemon and rule engine
 
 SigmaOS-udevd is a SigmaOS component. **Category:** system
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-udevd`
 
 **Depends on:** (none)
 
