@@ -29,5 +29,5 @@ sigmaos-udevd path
 
 ## See Also
 
-- [SigmaOS-system-monitor](https://github.com/AaryanSinghChauhan09/SigmaOS-system-monitor)
-- [SigmaOS-hardware-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-hardware)
+- [SigmaOS-system-monitor](https://github.com/AaryanSinghChauhan09/SigmaOS-system-monitor) — System monitor for SigmaOS
+- [SigmaOS-hardware](https://github.com/AaryanSinghChauhan09/SigmaOS-hardware) — Hardware inventory — system summary, USB/PCI trees, battery health (lshw/lsusb/lspci).
