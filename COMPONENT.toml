@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "system"
-provides = ["device-events", "udev-rules"]
-depends = []
 entrypoint = "sigmaos-udevd"
 
 [contract]
-provides = ["sigmaos-udevd"]
+provides = ["sigmaos-udevd", "device-events", "udev-rules"]
 depends_on = []
 
 [maturity]
