@@ -4,7 +4,7 @@ description = "Device event daemon and rule engine"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "system"
+category = "Init System"
 entrypoint = "sigmaos-udevd"
 
 [contract]
